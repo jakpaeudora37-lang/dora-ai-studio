@@ -14,253 +14,45 @@
 
 <style>
 
-* {
+*{box-sizing:border-box}
 
-  margin: 0;
+body{margin:0;background:#101018;color:#fff;font-family:Arial,sans-serif}
 
-  padding: 0;
+header{padding:22px;background:#191925;border-bottom:1px solid #333}
 
-  box-sizing: border-box;
+header h1{margin:0;color:#e9a4d5;font-size:25px}
 
-}
+header p{color:#aaa;margin:7px 0 0}
 
-body {
+nav{display:flex;gap:9px;overflow-x:auto;padding:15px;background:#191925}
 
-  font-family: Arial, sans-serif;
+nav button{background:#29293a;color:white;border:0;padding:12px;border-radius:9px;white-space:nowrap}
 
-  background: #0b0b12;
+nav button.active{background:#b94e99}
 
-  color: white;
+main{padding:20px;max-width:850px;margin:auto}
 
-}
+h2{font-size:23px}
 
-header {
+.panel{background:#1b1b29;padding:20px;border-radius:15px;margin:15px 0}
 
-  display: flex;
+label{display:block;margin:15px 0 8px;color:#ddd}
 
-  justify-content: space-between;
+textarea,input,select{width:100%;padding:14px;background:#101018;color:white;border:1px solid #444;border-radius:9px;font-size:15px}
 
-  align-items: center;
+textarea{min-height:120px;resize:vertical}
 
-  padding: 22px 8%;
+.action{background:#c34b9c;color:white;border:0;padding:14px 20px;border-radius:9px;width:100%;font-weight:bold;margin-top:15px;font-size:15px}
 
-  border-bottom: 1px solid #252535;
+.note{color:#aaa;font-size:13px;line-height:1.6}
 
-}
+.section{display:none}
 
-.logo {
+.section.active{display:block}
 
-  font-size: 24px;
+#result{margin-top:20px;padding:15px;background:#29293a;border-radius:10px;color:#f3c1e4;line-height:1.6}
 
-  font-weight: bold;
-
-  color: #b99aff;
-
-}
-
-nav a {
-
-  color: white;
-
-  text-decoration: none;
-
-  margin-left: 22px;
-
-}
-
-.hero {
-
-  text-align: center;
-
-  padding: 110px 20px 90px;
-
-  background: radial-gradient(circle, #292044, #0b0b12 70%);
-
-}
-
-.hero h1 {
-
-  font-size: clamp(38px, 7vw, 65px);
-
-  margin-bottom: 20px;
-
-}
-
-.hero h1 span {
-
-  color: #b99aff;
-
-}
-
-.hero p {
-
-  color: #c3c3d0;
-
-  font-size: 18px;
-
-  line-height: 1.7;
-
-  max-width: 650px;
-
-  margin: auto;
-
-}
-
-.btn {
-
-  display: inline-block;
-
-  margin-top: 30px;
-
-  padding: 15px 30px;
-
-  background: #a17be8;
-
-  color: white;
-
-  text-decoration: none;
-
-  border-radius: 8px;
-
-  font-weight: bold;
-
-}
-
-section {
-
-  padding: 70px 8%;
-
-}
-
-.section-title {
-
-  text-align: center;
-
-  font-size: 32px;
-
-  margin-bottom: 15px;
-
-}
-
-.subtitle {
-
-  text-align: center;
-
-  color: #aaaaba;
-
-  margin-bottom: 40px;
-
-}
-
-.features {
-
-  display: grid;
-
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-
-  gap: 22px;
-
-}
-
-.card {
-
-  background: #171722;
-
-  border: 1px solid #303044;
-
-  border-radius: 14px;
-
-  padding: 30px;
-
-  transition: 0.3s;
-
-}
-
-.card:hover {
-
-  transform: translateY(-6px);
-
-  border-color: #a17be8;
-
-}
-
-.card h3 {
-
-  margin: 15px 0;
-
-  color: #c3a5ff;
-
-}
-
-.card p {
-
-  color: #aaaaba;
-
-  line-height: 1.7;
-
-}
-
-.icon {
-
-  font-size: 35px;
-
-}
-
-.about {
-
-  background: #13131d;
-
-  text-align: center;
-
-}
-
-.about p {
-
-  max-width: 700px;
-
-  margin: 20px auto;
-
-  color: #c3c3d0;
-
-  line-height: 1.8;
-
-}
-
-footer {
-
-  text-align: center;
-
-  padding: 30px;
-
-  border-top: 1px solid #303044;
-
-  color: #aaaaba;
-
-}
-
-@media(max-width: 600px) {
-
-  header {
-
-    padding: 20px;
-
-  }
-
-  nav a {
-
-    margin-left: 10px;
-
-    font-size: 13px;
-
-  }
-
-  .hero {
-
-    padding: 85px 20px;
-
-  }
-
-}
+footer{text-align:center;color:#777;padding:30px;font-size:12px}
 
 </style>
 
@@ -270,117 +62,287 @@ footer {
 
 <header>
 
-  <div class="logo">DORA AI STUDIO</div>
+<h1>✦ DORA AI STUDIO</h1>
 
-  <nav>
-
-    <a href="#home">Home</a>
-
-    <a href="#services">Services</a>
-
-    <a href="#about">About</a>
-
-  </nav>
+<p>Your personal AI creation studio</p>
 
 </header>
 
-<div class="hero" id="home">
+<nav>
 
-  <h1>Bring Your <span>Imagination</span> To Life.</h1>
+<button class="active" onclick="show('home',this)">Home</button>
 
-  <p>
+<button onclick="show('images',this)">AI Images</button>
 
-    Welcome to Dora AI Studio, your creative space for
+<button onclick="show('videos',this)">AI Videos</button>
 
-    generating stunning AI images, animated videos,
+<button onclick="show('characters',this)">Characters</button>
 
-    digital characters and unforgettable visual stories.
+<button onclick="show('prompts',this)">Prompt Studio</button>
 
-  </p>
+</nav>
 
-  <a href="#services" class="btn">Explore The Studio</a>
+<main>
+
+<section id="home" class="section active">
+
+<h2>Welcome to Dora AI Studio ✨</h2>
+
+<p>Create characters, cinematic images and AI videos in one workspace.</p>
+
+<div class="panel">
+
+<h3>🎨 AI Image Generator</h3>
+
+<p class="note">Turn your imagination into beautiful images.</p>
+
+<button class="action" onclick="show('images',document.querySelectorAll('nav button')[1])">Create an Image</button>
 
 </div>
 
-<section id="services">
+<div class="panel">
 
-  <h2 class="section-title">What We Create</h2>
+<h3>🎬 AI Video Generator</h3>
 
-  <p class="subtitle">Everything you need to bring your ideas to life.</p>
+<p class="note">Bring your stories and characters to life.</p>
 
-  <div class="features">
+<button class="action" onclick="show('videos',document.querySelectorAll('nav button')[2])">Create a Video</button>
 
-    <div class="card">
+</div>
 
-      <div class="icon">🎨</div>
+<div class="panel">
 
-      <h3>AI Image Generation</h3>
+<h3>👤 Character Studio</h3>
 
-      <p>Create beautiful, detailed images from your imagination using AI.</p>
+<p class="note">Build and organise your recurring AI characters.</p>
 
-    </div>
+<button class="action" onclick="show('characters',document.querySelectorAll('nav button')[3])">Create Character</button>
 
-    <div class="card">
-
-      <div class="icon">🎬</div>
-
-      <h3>AI Video Creation</h3>
-
-      <p>Transform creative concepts into engaging animated videos.</p>
-
-    </div>
-
-    <div class="card">
-
-      <div class="icon">👩‍🎤</div>
-
-      <h3>AI Characters</h3>
-
-      <p>Build unique digital characters with consistent appearances and personalities.</p>
-
-    </div>
-
-    <div class="card">
-
-      <div class="icon">📖</div>
-
-      <h3>AI Storytelling</h3>
-
-      <p>Turn powerful stories and ideas into captivating visual experiences.</p>
-
-    </div>
-
-  </div>
+</div>
 
 </section>
 
-<section class="about" id="about">
+<section id="images" class="section">
 
-  <h2 class="section-title">About Dora AI Studio</h2>
+<h2>🎨 Text to Image</h2>
 
-  <p>
+<div class="panel">
 
-    Dora AI Studio is an AI-powered creative studio built
+<label>Describe the image you want</label>
 
-    for imagination, innovation and storytelling.
+<textarea id="imagePrompt" placeholder="Describe your character, location, clothing, lighting and style..."></textarea>
 
-    Our mission is to make digital creativity accessible
+<label>Image size</label>
 
-    and help creators transform their ideas into reality.
+<select id="imageSize">
 
-  </p>
+<option>720px</option>
 
-  <a href="#home" class="btn">Back To Top</a>
+<option>1024px</option>
+
+</select>
+
+<label>Style</label>
+
+<select id="imageStyle">
+
+<option>Realistic Cinematic</option>
+
+<option>3D Animation</option>
+
+<option>Photorealistic</option>
+
+<option>Fantasy</option>
+
+</select>
+
+<button class="action" onclick="preview('imagePrompt','imageSize','imageStyle','Image')">Generate Image</button>
+
+<p class="note">Generation engine not connected yet. This is the image-generation workspace.</p>
+
+</div>
 
 </section>
 
-<footer>
+<section id="videos" class="section">
 
-  <p>© 2026 Dora AI Studio. All Rights Reserved.</p>
+<h2>🎬 AI Video Generator</h2>
 
-  <p>Created with imagination ❤️</p>
+<div class="panel">
 
-</footer>
+<label>Describe your video</label>
+
+<textarea id="videoPrompt" placeholder="Describe the scene, characters, actions and dialogue..."></textarea>
+
+<label>Video duration</label>
+
+<select id="duration">
+
+<option>5 seconds</option>
+
+<option>10 seconds</option>
+
+<option>30 seconds</option>
+
+<option>60 seconds</option>
+
+</select>
+
+<label>Format</label>
+
+<select id="format">
+
+<option>9:16 - YouTube Shorts</option>
+
+<option>16:9 - YouTube landscape</option>
+
+<option>1:1 - Square</option>
+
+</select>
+
+<button class="action" onclick="preview('videoPrompt','duration','format','Video')">Create Video</button>
+
+<p class="note">Video-generation engine will be connected in a later stage.</p>
+
+</div>
+
+</section>
+
+<section id="characters" class="section">
+
+<h2>👤 Character Studio</h2>
+
+<div class="panel">
+
+<label>Character name</label>
+
+<input id="characterName" placeholder="Enter character name">
+
+<label>Character description</label>
+
+<textarea id="characterDescription" placeholder="Describe appearance, hairstyle, clothing and personality..."></textarea>
+
+<button class="action" onclick="saveCharacter()">Save Character</button>
+
+<div id="characterList"></div>
+
+</div>
+
+</section>
+
+<section id="prompts" class="section">
+
+<h2>✍️ Prompt Studio</h2>
+
+<div class="panel">
+
+<label>Write your story or idea</label>
+
+<textarea id="storyPrompt" placeholder="Enter your story idea..."></textarea>
+
+<button class="action" onclick="savePrompt()">Save Prompt</button>
+
+<p class="note">Keep your creative ideas organised here.</p>
+
+<div id="promptList"></div>
+
+</div>
+
+</section>
+
+<div id="result"></div>
+
+</main>
+
+<footer>DORA AI STUDIO © 2026 · Created for creators</footer>
+
+<script>
+
+function show(id,button){
+
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+
+document.getElementById(id).classList.add('active');
+
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
+if(button)button.classList.add('active');
+
+document.getElementById('result').innerHTML='';
+
+}
+
+function preview(promptId,sizeId,styleId,type){
+
+const prompt=document.getElementById(promptId).value.trim();
+
+if(!prompt){alert('Please enter a prompt first.');return;}
+
+const size=document.getElementById(sizeId).value;
+
+const style=document.getElementById(styleId).value;
+
+document.getElementById('result').innerHTML=
+
+'<strong>'+type+' request prepared!</strong><br><br>'+
+
+'Prompt: '+escapeHTML(prompt)+'<br>'+
+
+'Size/Duration: '+escapeHTML(size)+'<br>'+
+
+'Style/Format: '+escapeHTML(style)+'<br><br>'+
+
+'The AI generation engine is not connected yet.';
+
+}
+
+function escapeHTML(value){
+
+return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+}
+
+function saveCharacter(){
+
+const name=document.getElementById('characterName').value.trim();
+
+const desc=document.getElementById('characterDescription').value.trim();
+
+if(!name||!desc){alert('Enter a name and description.');return;}
+
+const item=document.createElement('div');
+
+item.className='panel';
+
+item.textContent=name+': '+desc;
+
+document.getElementById('characterList').appendChild(item);
+
+document.getElementById('characterName').value='';
+
+document.getElementById('characterDescription').value='';
+
+}
+
+function savePrompt(){
+
+const prompt=document.getElementById('storyPrompt').value.trim();
+
+if(!prompt){alert('Enter a prompt first.');return;}
+
+const item=document.createElement('div');
+
+item.className='panel';
+
+item.textContent=prompt;
+
+document.getElementById('promptList').appendChild(item);
+
+document.getElementById('storyPrompt').value='';
+
+}
+
+</script>
 
 </body>
 
