@@ -1,0 +1,387 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dora AI Studio</title>
+
+<style>
+
+* {
+
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  font-family: Arial, sans-serif;
+
+  background: #0b0b12;
+
+  color: white;
+
+}
+
+header {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 22px 8%;
+
+  border-bottom: 1px solid #252535;
+
+}
+
+.logo {
+
+  font-size: 24px;
+
+  font-weight: bold;
+
+  color: #b99aff;
+
+}
+
+nav a {
+
+  color: white;
+
+  text-decoration: none;
+
+  margin-left: 22px;
+
+}
+
+.hero {
+
+  text-align: center;
+
+  padding: 110px 20px 90px;
+
+  background: radial-gradient(circle, #292044, #0b0b12 70%);
+
+}
+
+.hero h1 {
+
+  font-size: clamp(38px, 7vw, 65px);
+
+  margin-bottom: 20px;
+
+}
+
+.hero h1 span {
+
+  color: #b99aff;
+
+}
+
+.hero p {
+
+  color: #c3c3d0;
+
+  font-size: 18px;
+
+  line-height: 1.7;
+
+  max-width: 650px;
+
+  margin: auto;
+
+}
+
+.btn {
+
+  display: inline-block;
+
+  margin-top: 30px;
+
+  padding: 15px 30px;
+
+  background: #a17be8;
+
+  color: white;
+
+  text-decoration: none;
+
+  border-radius: 8px;
+
+  font-weight: bold;
+
+}
+
+section {
+
+  padding: 70px 8%;
+
+}
+
+.section-title {
+
+  text-align: center;
+
+  font-size: 32px;
+
+  margin-bottom: 15px;
+
+}
+
+.subtitle {
+
+  text-align: center;
+
+  color: #aaaaba;
+
+  margin-bottom: 40px;
+
+}
+
+.features {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+  gap: 22px;
+
+}
+
+.card {
+
+  background: #171722;
+
+  border: 1px solid #303044;
+
+  border-radius: 14px;
+
+  padding: 30px;
+
+  transition: 0.3s;
+
+}
+
+.card:hover {
+
+  transform: translateY(-6px);
+
+  border-color: #a17be8;
+
+}
+
+.card h3 {
+
+  margin: 15px 0;
+
+  color: #c3a5ff;
+
+}
+
+.card p {
+
+  color: #aaaaba;
+
+  line-height: 1.7;
+
+}
+
+.icon {
+
+  font-size: 35px;
+
+}
+
+.about {
+
+  background: #13131d;
+
+  text-align: center;
+
+}
+
+.about p {
+
+  max-width: 700px;
+
+  margin: 20px auto;
+
+  color: #c3c3d0;
+
+  line-height: 1.8;
+
+}
+
+footer {
+
+  text-align: center;
+
+  padding: 30px;
+
+  border-top: 1px solid #303044;
+
+  color: #aaaaba;
+
+}
+
+@media(max-width: 600px) {
+
+  header {
+
+    padding: 20px;
+
+  }
+
+  nav a {
+
+    margin-left: 10px;
+
+    font-size: 13px;
+
+  }
+
+  .hero {
+
+    padding: 85px 20px;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">DORA AI STUDIO</div>
+
+  <nav>
+
+    <a href="#home">Home</a>
+
+    <a href="#services">Services</a>
+
+    <a href="#about">About</a>
+
+  </nav>
+
+</header>
+
+<div class="hero" id="home">
+
+  <h1>Bring Your <span>Imagination</span> To Life.</h1>
+
+  <p>
+
+    Welcome to Dora AI Studio, your creative space for
+
+    generating stunning AI images, animated videos,
+
+    digital characters and unforgettable visual stories.
+
+  </p>
+
+  <a href="#services" class="btn">Explore The Studio</a>
+
+</div>
+
+<section id="services">
+
+  <h2 class="section-title">What We Create</h2>
+
+  <p class="subtitle">Everything you need to bring your ideas to life.</p>
+
+  <div class="features">
+
+    <div class="card">
+
+      <div class="icon">🎨</div>
+
+      <h3>AI Image Generation</h3>
+
+      <p>Create beautiful, detailed images from your imagination using AI.</p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="icon">🎬</div>
+
+      <h3>AI Video Creation</h3>
+
+      <p>Transform creative concepts into engaging animated videos.</p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="icon">👩‍🎤</div>
+
+      <h3>AI Characters</h3>
+
+      <p>Build unique digital characters with consistent appearances and personalities.</p>
+
+    </div>
+
+    <div class="card">
+
+      <div class="icon">📖</div>
+
+      <h3>AI Storytelling</h3>
+
+      <p>Turn powerful stories and ideas into captivating visual experiences.</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="about" id="about">
+
+  <h2 class="section-title">About Dora AI Studio</h2>
+
+  <p>
+
+    Dora AI Studio is an AI-powered creative studio built
+
+    for imagination, innovation and storytelling.
+
+    Our mission is to make digital creativity accessible
+
+    and help creators transform their ideas into reality.
+
+  </p>
+
+  <a href="#home" class="btn">Back To Top</a>
+
+</section>
+
+<footer>
+
+  <p>© 2026 Dora AI Studio. All Rights Reserved.</p>
+
+  <p>Created with imagination ❤️</p>
+
+</footer>
+
+</body>
+
+</html>
