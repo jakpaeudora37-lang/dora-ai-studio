@@ -1,0 +1,6 @@
+
+{
+  "name": "dora-ai-studio-api",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-28"
+}
