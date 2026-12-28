@@ -16,6 +16,34 @@ export default {
 
     const url = new URL(request.url);
 
+    // GET REAL MAGIC HOUR CREDIT BALANCE
+    if (url.pathname === "/account" && request.method === "GET") {
+      try {
+        const response = await fetch(
+          "https://api.magichour.ai/v1/account",
+          {
+            headers: {
+              "Authorization": `Bearer ${env.MAGIC_HOUR_API_KEY}`
+            }
+          }
+        );
+
+        const result = await response.json();
+
+        return Response.json(result, {
+          status: response.status,
+          headers
+        });
+
+      } catch (error) {
+        return Response.json(
+          { error: "Unable to retrieve account balance." },
+          { status: 500, headers }
+        );
+      }
+    }
+
+    // GENERATE VIDEO
     if (url.pathname === "/generate-video" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -49,6 +77,7 @@ export default {
         );
 
         const result = await response.json();
+
         return Response.json(result, {
           status: response.status,
           headers
@@ -62,6 +91,7 @@ export default {
       }
     }
 
+    // CHECK VIDEO STATUS
     if (url.pathname === "/video-status" && request.method === "GET") {
       const id = url.searchParams.get("id");
 
@@ -82,6 +112,7 @@ export default {
       );
 
       const result = await response.json();
+
       return Response.json(result, {
         status: response.status,
         headers
