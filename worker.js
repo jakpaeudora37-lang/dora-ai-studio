@@ -3,211 +3,159 @@ export default {
   async fetch(request, env) {
     const origin = "https://jakpaeudora37-lang.github.io";
 
-    const headers = {
+    const cors = {
       "Access-Control-Allow-Origin": origin,
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
-      "Access-Control-Expose-Headers": "Content-Disposition",
-      "Content-Type": "application/json"
+      "Access-Control-Expose-Headers": "Content-Length, Content-Disposition"
     };
 
+    const json = (data, status = 200) =>
+      Response.json(data, { status, headers: cors });
+
     if (request.method === "OPTIONS") {
-      return new Response(null, { headers });
+      return new Response(null, { status: 204, headers: cors });
     }
 
     const url = new URL(request.url);
+    const api = "https://api.magichour.ai/v1";
+    const auth = {
+      Authorization: `Bearer ${env.MAGIC_HOUR_API_KEY}`
+    };
 
-    // GET REAL MAGIC HOUR CREDIT BALANCE
-    if (url.pathname === "/account" && request.method === "GET") {
-      try {
-        const response = await fetch(
-          "https://api.magichour.ai/v1/account",
-          {
-            headers: {
-              "Authorization": `Bearer ${env.MAGIC_HOUR_API_KEY}`
-            }
-          }
-        );
-
-        const result = await response.json();
-
-        return Response.json(result, {
-          status: response.status,
-          headers
+    try {
+      // ACCOUNT BALANCE
+      if (url.pathname === "/account" && request.method === "GET") {
+        const response = await fetch(`${api}/account`, {
+          headers: auth
         });
-      } catch (error) {
-        return Response.json(
-          { error: "Unable to retrieve account balance." },
-          { status: 500, headers }
-        );
-      }
-    }
 
-    // GENERATE VIDEO
-    if (url.pathname === "/generate-video" && request.method === "POST") {
-      try {
+        const data = await response.json();
+        return json(data, response.status);
+      }
+
+      // GENERATE VIDEO
+      if (url.pathname === "/generate-video" && request.method === "POST") {
         const body = await request.json();
         const prompt = body.prompt;
 
         if (!prompt || typeof prompt !== "string" || prompt.length > 10000) {
-          return Response.json(
-            { error: "Please enter a valid video prompt." },
-            { status: 400, headers }
-          );
+          return json({ error: "Please enter a valid video prompt." }, 400);
+        }
+
+        const response = await fetch(`${api}/text-to-video`, {
+          method: "POST",
+          headers: {
+            ...auth,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            end_seconds: 3,
+            style: { prompt },
+            aspect_ratio: "9:16",
+            audio: false,
+            model: "ltx-2.5",
+            resolution: "480p",
+            name: "Dora AI Studio Video"
+          })
+        });
+
+        const data = await response.json();
+        return json(data, response.status);
+      }
+
+      // CHECK VIDEO STATUS
+      if (url.pathname === "/video-status" && request.method === "GET") {
+        const id = url.searchParams.get("id");
+
+        if (!id) {
+          return json({ error: "Missing video project ID." }, 400);
         }
 
         const response = await fetch(
-          "https://api.magichour.ai/v1/text-to-video",
-          {
-            method: "POST",
-            headers: {
-              "Authorization": `Bearer ${env.MAGIC_HOUR_API_KEY}`,
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-              end_seconds: 3,
-              style: { prompt },
-              aspect_ratio: "9:16",
-              audio: false,
-              model: "ltx-2.5",
-              resolution: "480p",
-              name: "Dora AI Studio Video"
-            })
-          }
+          `${api}/video-projects/${encodeURIComponent(id)}`,
+          { headers: auth }
         );
 
-        const result = await response.json();
-
-        return Response.json(result, {
-          status: response.status,
-          headers
-        });
-      } catch (error) {
-        return Response.json(
-          { error: "Video request failed." },
-          { status: 500, headers }
-        );
-      }
-    }
-
-    // CHECK VIDEO STATUS
-    if (url.pathname === "/video-status" && request.method === "GET") {
-      const id = url.searchParams.get("id");
-
-      if (!id) {
-        return Response.json(
-          { error: "Missing video project ID." },
-          { status: 400, headers }
-        );
+        const data = await response.json();
+        return json(data, response.status);
       }
 
-      try {
-        const response = await fetch(
-          `https://api.magichour.ai/v1/video-projects/${encodeURIComponent(id)}`,
-          {
-            headers: {
-              "Authorization": `Bearer ${env.MAGIC_HOUR_API_KEY}`
-            }
-          }
-        );
+      // DOWNLOAD VIDEO
+      if (url.pathname === "/download-video" && request.method === "GET") {
+        const id = url.searchParams.get("id");
 
-        const result = await response.json();
-
-        return Response.json(result, {
-          status: response.status,
-          headers
-        });
-      } catch (error) {
-        return Response.json(
-          { error: "Unable to check video status." },
-          { status: 500, headers }
-        );
-      }
-    }
-
-    // DOWNLOAD GENERATED VIDEO
-    if (url.pathname === "/download-video" && request.method === "GET") {
-      const id = url.searchParams.get("id");
-
-      if (!id) {
-        return Response.json(
-          { error: "Missing video project ID." },
-          { status: 400, headers }
-        );
-      }
-
-      try {
-        // Get fresh video details from Magic Hour
-        const detailsResponse = await fetch(
-          `https://api.magichour.ai/v1/video-projects/${encodeURIComponent(id)}`,
-          {
-            headers: {
-              "Authorization": `Bearer ${env.MAGIC_HOUR_API_KEY}`
-            }
-          }
-        );
-
-        const details = await detailsResponse.json();
-
-        if (!detailsResponse.ok) {
-          return Response.json(
-            { error: "Could not retrieve video details.", details },
-            { status: detailsResponse.status, headers }
-          );
+        if (!id) {
+          return json({ error: "Missing video project ID." }, 400);
         }
 
-        if (details.status !== "complete" || details.enabled === false) {
-          return Response.json(
-            { error: "The video is not ready for download yet." },
-            { status: 409, headers }
-          );
+        const projectResponse = await fetch(
+          `${api}/video-projects/${encodeURIComponent(id)}`,
+          { headers: auth }
+        );
+
+        const details = await projectResponse.json();
+
+        if (!projectResponse.ok) {
+          return json({
+            error: details.message || details.error || "Could not retrieve video."
+          }, projectResponse.status);
+        }
+
+        const project = details.data || details;
+        const status = String(project.status || "").toLowerCase();
+
+        if (!["complete", "completed", "success", "succeeded"].includes(status)) {
+          return json({
+            error: "Your video is not ready for download yet."
+          }, 409);
         }
 
         const videoUrl =
+          project.downloads?.[0]?.url ||
+          project.download?.url ||
           details.downloads?.[0]?.url ||
           details.download?.url;
 
         if (!videoUrl) {
-          return Response.json(
-            { error: "No video download link was returned. Please refresh the video status." },
-            { status: 404, headers }
-          );
+          return json({
+            error: "Magic Hour has not provided a download link for this video."
+          }, 404);
         }
 
-        // Fetch the actual MP4 file
         const videoResponse = await fetch(videoUrl);
 
         if (!videoResponse.ok) {
-          return Response.json(
-            { error: "Unable to retrieve the video file." },
-            { status: 502, headers }
-          );
+          return json({
+            error: "Could not retrieve the video file. Please try again."
+          }, 502);
         }
 
-        const downloadHeaders = {
-          "Access-Control-Allow-Origin": origin,
-          "Access-Control-Expose-Headers": "Content-Disposition",
-          "Content-Type": "video/mp4",
-          "Content-Disposition": 'attachment; filename="Dora-AI-Studio-Video.mp4"',
-          "Cache-Control": "no-store"
-        };
+        const headers = new Headers(cors);
+        headers.set("Content-Type", "video/mp4");
+        headers.set(
+          "Content-Disposition",
+          'attachment; filename="Dora-AI-Studio-Video.mp4"'
+        );
+
+        const length = videoResponse.headers.get("Content-Length");
+        if (length) headers.set("Content-Length", length);
 
         return new Response(videoResponse.body, {
           status: 200,
-          headers: downloadHeaders
+          headers
         });
-
-      } catch (error) {
-        return Response.json(
-          { error: "Video download failed. Please try again." },
-          { status: 500, headers }
-        );
       }
-    }
 
-    return Response.json(
-      { name: "Dora AI Studio API", status: "online" },
-      { headers }
-    );
+      return json({
+        name: "Dora AI Studio API",
+        status: "online"
+      });
+
+    } catch (error) {
+      return json({
+        error: error.message || "Something went wrong."
+      }, 500);
+    }
   }
 };
