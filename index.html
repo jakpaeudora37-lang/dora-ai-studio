@@ -8,57 +8,467 @@
 
 <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>Dora AI Studio</title>
 
 <style>
 
+:root{
+
+ --black:#090508;--wine:#310817;--wine2:#650d30;
+
+ --pink:#ed1767;--pink2:#ff70ac;--white:#fff8fc;
+
+ --muted:#c3aeb9;--line:#542034;
+
+}
+
 *{box-sizing:border-box}
 
-body{margin:0;background:#101018;color:#fff;font-family:Arial,sans-serif}
+body{margin:0;background:var(--black);color:var(--white);font-family:Arial,Helvetica,sans-serif}
 
-header{padding:22px;background:#191925;border-bottom:1px solid #333}
+button,input,textarea,select{font:inherit}
 
-header h1{margin:0;color:#e9a4d5;font-size:25px}
+button{cursor:pointer}
 
-header p{color:#aaa;margin:7px 0 0}
+.app{min-height:100vh;display:flex;background:
 
-nav{display:flex;gap:9px;overflow-x:auto;padding:15px;background:#191925}
+ radial-gradient(ellipse at 90% 5%,#7c123c55,transparent 30%),
 
-nav button{background:#29293a;color:white;border:0;padding:12px;border-radius:9px;white-space:nowrap}
+ radial-gradient(ellipse at 80% 70%,#a00b4b22,transparent 35%),
 
-nav button.active{background:#b94e99}
+ #090508}
 
-main{padding:20px;max-width:850px;margin:auto}
+.sidebar{
 
-h2{font-size:23px}
+ width:238px;flex-shrink:0;min-height:100vh;
 
-.panel{background:#1b1b29;padding:20px;border-radius:15px;margin:15px 0}
+ padding:28px 18px 20px;background:linear-gradient(110deg,#270512,#10070c);
 
-label{display:block;margin:15px 0 8px;color:#ddd}
+ border-right:1px solid #7c1942;display:flex;flex-direction:column;
 
-textarea,input,select{width:100%;padding:14px;background:#101018;color:white;border:1px solid #444;border-radius:9px;font-size:15px}
+}
 
-textarea{min-height:120px;resize:vertical}
+.brand{text-align:center;margin-bottom:35px}
 
-.action{background:#c34b9c;color:white;border:0;padding:14px 20px;border-radius:9px;width:100%;font-weight:bold;margin-top:15px;font-size:15px}
+.logo{width:100px;height:100px;margin:auto;display:block;filter:drop-shadow(0 5px 16px #e9288277)}
 
-.action:disabled{opacity:.5}
+.brand h1{font-size:27px;font-weight:500;margin:8px 0 0}
 
-.note{color:#aaa;font-size:13px;line-height:1.6}
+.brand p{font-size:19px;margin:0;color:#f6dce9}
 
-.section{display:none}
+.nav{display:flex;flex-direction:column;gap:8px}
 
-.section.active{display:block}
+.nav button{
 
-#result{margin-top:20px;padding:15px;background:#29293a;border-radius:10px;color:#f3c1e4;line-height:1.6;overflow-wrap:anywhere}
+ display:flex;align-items:center;gap:15px;padding:13px 14px;
 
-#videoResult{margin-top:18px;overflow-wrap:anywhere}
+ border:1px solid transparent;background:transparent;color:#f7eaf0;
 
-#videoResult video{width:100%;border-radius:10px;margin-top:15px}
+ border-radius:17px;text-align:left;font-size:14px;
 
-footer{text-align:center;color:#777;padding:30px;font-size:12px}
+}
+
+.nav button.active,.nav button:hover{
+
+ background:linear-gradient(105deg,#a90e4b,#580b2a);
+
+ border-color:#c21c5d;box-shadow:inset 0 1px #ff8ab655;
+
+}
+
+.navicon{
+
+ width:33px;height:33px;border-radius:10px;background:#090609;
+
+ display:grid;place-items:center;font-size:19px;color:#f49ac0;
+
+}
+
+.sidebar-promo{
+
+ margin-top:auto;padding:20px 12px;border:1px solid #871640;
+
+ border-radius:20px;text-align:center;
+
+ background:linear-gradient(145deg,#67102e,#210711);
+
+ box-shadow:0 0 25px #b90e4a22;
+
+}
+
+.diamond{font-size:30px;color:#f59ac1}
+
+.sidebar-promo p{font-size:16px;line-height:1.45;margin:12px 0}
+
+.sidebar-promo button{
+
+ border:1px solid #d3276c;border-radius:30px;
+
+ padding:11px 20px;background:linear-gradient(90deg,#a30d48,#ed1767);
+
+ color:white;
+
+}
+
+.main{flex:1;min-width:0;padding:25px 28px 24px;max-width:1600px;margin:auto;width:100%}
+
+.topbar{height:55px;display:flex;justify-content:flex-end;align-items:center;margin-bottom:16px}
+
+.bell{width:53px;height:48px;border:1px solid #542033;border-radius:30px;display:grid;place-items:center;font-size:22px;position:relative}
+
+.bell:after{content:"";position:absolute;width:9px;height:9px;background:#fa1767;border-radius:50%;right:9px;top:7px}
+
+.page{display:none}
+
+.page.active{display:block}
+
+.hero{
+
+ height:245px;position:relative;overflow:hidden;border-radius:27px;
+
+ border:1px solid #b31b58;
+
+ background:
+
+ radial-gradient(ellipse at 82% 8%,#f80b6a77,transparent 40%),
+
+ radial-gradient(ellipse at 10% 100%,#e617704d,transparent 45%),
+
+ linear-gradient(115deg,#210711,#5b0927 65%,#220611);
+
+ display:grid;grid-template-columns:36% 64%;align-items:center;
+
+ box-shadow:inset 0 0 35px #fa1d6c19,0 10px 35px #0008;
+
+}
+
+.hero:before,.hero:after{
+
+ content:"";position:absolute;pointer-events:none;
+
+ width:550px;height:180px;border:2px solid #fa3b8b66;
+
+ border-radius:50%;transform:rotate(-25deg);
+
+}
+
+.hero:before{left:-130px;bottom:-115px;box-shadow:0 -12px 35px #ed176744}
+
+.hero:after{right:-220px;bottom:-115px;box-shadow:0 -10px 35px #ed176755}
+
+.hero-logo{height:100%;display:grid;place-items:center;position:relative;z-index:1;border-right:1px solid #d95a8a66}
+
+.hero-logo svg{width:190px;max-width:80%;filter:drop-shadow(0 5px 18px #ff5aab88)}
+
+.hero-copy{padding:20px 8%;position:relative;z-index:2}
+
+.hero-copy .welcome{font-family:Georgia,serif;font-size:30px}
+
+.hero-copy h2{font-family:Georgia,serif;font-size:48px;margin:0 0 4px;line-height:1.1}
+
+.hero-copy p{font-size:20px;margin:6px 0 17px}
+
+.primary{
+
+ background:linear-gradient(100deg,#b80d50,#ee1768);
+
+ color:white;border:1px solid #ff5c9a;border-radius:30px;
+
+ padding:13px 25px;box-shadow:0 5px 18px #ec126344;
+
+}
+
+.create-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+
+.create-card{
+
+ height:130px;border:1px solid #7f2144;border-radius:25px;
+
+ background:linear-gradient(110deg,#710d34,#260914 85%);
+
+ display:flex;align-items:center;padding:18px 24px;gap:24px;
+
+ box-shadow:inset 0 1px #ff9abb22;cursor:pointer;
+
+}
+
+.create-card:hover{border-color:#f33c84;box-shadow:0 0 20px #e7196522}
+
+.create-icon{
+
+ width:75px;height:75px;border-radius:16px;background:#080609;
+
+ display:grid;place-items:center;font-size:39px;color:#ed4b91;flex-shrink:0;
+
+}
+
+.create-card h3{font-size:20px;margin:0 0 5px}
+
+.create-card p{font-size:14px;line-height:1.4;color:#d6bdc9;margin:0}
+
+.circle-arrow{margin-left:auto;border:1px solid #87314f;border-radius:50%;width:39px;height:39px;display:grid;place-items:center;font-size:24px}
+
+.model-panel{
+
+ max-width:745px;margin:0 auto;position:relative;z-index:3;
+
+ background:linear-gradient(145deg,#291c23,#130d12);
+
+ border:1px solid #69515e;border-radius:27px;padding:15px 25px;
+
+ box-shadow:0 15px 40px #0009;
+
+}
+
+.model-title{display:flex;align-items:center;gap:14px;margin:0 0 12px;font-size:17px}
+
+.model-title .spark{font-size:27px;color:#f4a1c2}
+
+.model-title small{margin-left:auto;color:#c5aab8;font-size:10px}
+
+.model-row{
+
+ width:100%;display:flex;align-items:center;gap:18px;
+
+ padding:8px 14px;border-radius:23px;border:1px solid #32252d;
+
+ background:#100c10;color:white;margin:7px 0;text-align:left;
+
+}
+
+.model-row.selected{border:2px solid #e82c77;background:#500c2b}
+
+.model-logo{
+
+ width:58px;height:49px;border-radius:12px;background:#050407;
+
+ display:grid;place-items:center;font-size:29px;font-weight:bold;
+
+ color:#d75af4;flex-shrink:0;
+
+}
+
+.model-text b{display:block;font-size:16px;margin-bottom:5px}
+
+.model-text small{font-size:13px;color:#d1bac6}
+
+.radio{
+
+ width:34px;height:34px;border:2px solid #81737b;border-radius:50%;
+
+ margin-left:auto;display:grid;place-items:center;flex-shrink:0;
+
+}
+
+.selected .radio{background:#ec1769;border-color:#ec1769}
+
+.selected .radio:after{content:"✓";font-weight:bold;font-size:20px}
+
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 5px 13px}
+
+.section-head h3{margin:0;font-size:19px}
+
+.section-head a{color:#f05a98;text-decoration:none;font-size:14px}
+
+.recent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+
+.recent-card{min-width:0}
+
+.thumb{
+
+ height:170px;border-radius:19px;overflow:hidden;position:relative;
+
+ display:grid;place-items:center;font-size:45px;
+
+ background:linear-gradient(135deg,#50203c,#170b15);
+
+ border:1px solid #593047;
+
+}
+
+.thumb .kind{position:absolute;left:12px;bottom:10px;background:#080508cc;border-radius:20px;padding:5px 10px;font-size:11px}
+
+.thumb a{position:absolute;right:10px;top:10px;background:#080508cc;color:white;text-decoration:none;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+
+.recent-card strong{display:block;margin:8px 6px 4px;font-size:14px}
+
+.recent-card small{color:#bca9b2;margin-left:6px;font-size:12px}
+
+.empty{grid-column:1/-1;text-align:center;padding:25px;color:#bca9b2;border:1px dashed #663047;border-radius:14px;font-size:13px}
+
+.credits{
+
+ margin-top:22px;border:1px solid #b21c58;border-radius:40px;
+
+ min-height:72px;padding:12px 30px;display:flex;align-items:center;
+
+ justify-content:space-between;gap:15px;
+
+ background:linear-gradient(100deg,#8c0d3c,#300714 65%,#9c0c45);
+
+ box-shadow:inset 0 1px #ffb0ce33;
+
+}
+
+.credits-left{display:flex;align-items:center;gap:20px;font-size:16px}
+
+.credits-left .diamond{font-size:34px;color:#090508}
+
+.credits button{border:1px solid #b21c58;background:#080508;color:white;border-radius:30px;padding:12px 24px}
+
+.studio{background:#191017;border:1px solid #673047;border-radius:20px;padding:25px;max-width:850px}
+
+.studio h2{font-size:25px;margin:0 0 8px}
+
+.studio p{color:#c6b0bb;font-size:13px}
+
+.field{margin:18px 0}
+
+.field label{display:block;font-size:13px;margin-bottom:8px}
+
+.field input,.field textarea,.field select{
+
+ width:100%;background:#0c080c;border:1px solid #623148;color:white;
+
+ border-radius:10px;padding:13px;outline:none;
+
+}
+
+.field textarea{min-height:120px}
+
+.field select option{background:#160e14}
+
+.generate{border:0;border-radius:30px;padding:13px 23px;background:#b70f50;color:white}
+
+.status{font-size:12px;color:#f0a3c2;margin-top:14px;line-height:1.6}
+
+.result video{width:100%;max-width:600px;margin-top:15px;border-radius:15px}
+
+.result a,.list-item a{color:#ff8eb8}
+
+.list-item{padding:15px;margin:10px 0;border:1px solid #563044;border-radius:12px;background:#160e14;font-size:13px}
+
+.list-item small{display:block;color:#bca9b2;margin-top:7px}
+
+.mobile-nav{display:none}
+
+@media(max-width:850px){
+
+ .sidebar{width:190px;padding:20px 12px}
+
+ .main{padding:20px 17px}
+
+ .hero-copy h2{font-size:35px}
+
+ .hero-copy .welcome{font-size:24px}
+
+ .hero-copy p{font-size:16px}
+
+ .thumb{height:135px}
+
+}
+
+@media(max-width:600px){
+
+ .app{display:block}
+
+ .sidebar{width:100%;min-height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid #7c1942}
+
+ .brand{display:flex;align-items:center;text-align:left;margin:0 0 8px;padding:0 5px;gap:10px}
+
+ .logo{width:40px;height:40px;margin:0}
+
+ .brand h1{font-size:18px;margin:0}
+
+ .brand p{font-size:12px}
+
+ .nav{display:flex;flex-direction:row;overflow-x:auto;gap:4px}
+
+ .nav button{white-space:nowrap;padding:8px 10px;font-size:11px;gap:6px}
+
+ .navicon{width:24px;height:24px;font-size:14px}
+
+ .sidebar-promo{display:none}
+
+ .main{padding:12px 12px 25px}
+
+ .topbar{height:25px;margin-bottom:12px}
+
+ .bell{width:38px;height:36px;font-size:18px}
+
+ .hero{height:170px;border-radius:18px}
+
+ .hero-logo svg{width:95px}
+
+ .hero-copy{padding:10px 12px}
+
+ .hero-copy .welcome{font-size:17px}
+
+ .hero-copy h2{font-size:24px}
+
+ .hero-copy p{font-size:11px;margin:6px 0 9px}
+
+ .primary{padding:9px 13px;font-size:11px}
+
+ .create-grid{gap:8px;margin-top:12px}
+
+ .create-card{height:105px;padding:10px;gap:9px;border-radius:15px}
+
+ .create-icon{width:38px;height:38px;font-size:20px;border-radius:10px}
+
+ .create-card h3{font-size:12px}
+
+ .create-card p{font-size:9px}
+
+ .circle-arrow{width:25px;height:25px;font-size:16px}
+
+ .model-panel{padding:11px 10px;border-radius:17px;margin-top:12px}
+
+ .model-title{font-size:13px;margin-bottom:8px}
+
+ .model-row{padding:6px 8px;gap:9px;border-radius:14px;margin:5px 0}
+
+ .model-logo{width:39px;height:36px;font-size:21px}
+
+ .model-text b{font-size:11px;margin-bottom:3px}
+
+ .model-text small{font-size:9px}
+
+ .radio{width:25px;height:25px}
+
+ .section-head{margin:17px 2px 9px}
+
+ .section-head h3{font-size:14px}
+
+ .section-head a{font-size:11px}
+
+ .recent-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+
+ .thumb{height:95px;border-radius:11px;font-size:25px}
+
+ .thumb .kind{font-size:8px;left:4px;bottom:5px;padding:4px}
+
+ .thumb a{width:25px;height:25px;right:5px;top:5px;font-size:12px}
+
+ .recent-card strong{font-size:10px;margin:6px 2px 3px}
+
+ .recent-card small{font-size:9px;margin-left:2px}
+
+ .credits{padding:10px 13px;min-height:55px;margin-top:17px}
+
+ .credits-left{gap:9px;font-size:11px}
+
+ .credits-left .diamond{font-size:22px}
+
+ .credits button{padding:9px 12px;font-size:10px}
+
+ .studio{padding:16px}
+
+ .studio h2{font-size:21px}
+
+}
 
 </style>
 
@@ -66,523 +476,497 @@ footer{text-align:center;color:#777;padding:30px;font-size:12px}
 
 <body>
 
-<header>
+<div class="app">
 
-<h1>✦ DORA AI STUDIO</h1>
+<aside class="sidebar">
 
-<p>Your personal AI creation studio</p>
+ <div class="brand">
 
-</header>
+  <svg class="logo" viewBox="0 0 120 120" aria-label="Dora logo">
 
-<nav>
+   <defs>
 
-<button class="active" onclick="show('home',this)">Home</button>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
 
-<button onclick="show('images',this)">AI Images</button>
+     <stop stop-color="#f6b5ff"/><stop offset=".48" stop-color="#ed3a99"/><stop offset="1" stop-color="#ffb5d0"/>
 
-<button onclick="show('videos',this)">AI Videos</button>
+    </linearGradient>
 
-<button onclick="show('characters',this)">Characters</button>
+   </defs>
 
-<button onclick="show('prompts',this)">Prompt Studio</button>
+   <path d="M31 77 L48 24 Q52 11 65 20 L101 49 Q113 59 99 70 L49 101 Q30 112 20 97 Q13 87 31 77Z" fill="none" stroke="url(#logoGrad)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 
-</nav>
+   <path d="M43 76 L60 47 L87 65 L47 89" fill="none" stroke="url(#logoGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 
-<main>
+   <path d="M53 48 L53 80 L82 63Z" fill="#120711"/>
 
-<section id="home" class="section active">
+  </svg>
 
-<h2>Welcome to Dora AI Studio ✨</h2>
+  <h1>Dora</h1><p>AI Studio</p>
 
-<p>Create characters, cinematic images and AI videos in one workspace.</p>
+ </div>
 
-<div class="panel">
+ <nav class="nav">
 
-<h3>🎨 AI Image Generator</h3>
+  <button class="active" data-page="home"><span class="navicon">⌂</span>Home</button>
 
-<p class="note">Turn your imagination into beautiful images.</p>
+  <button data-page="video"><span class="navicon">▷</span>Create Video</button>
 
-<button class="action" onclick="show('images',document.querySelectorAll('nav button')[1])">Create an Image</button>
+  <button data-page="image"><span class="navicon">▧</span>Create Image</button>
 
-</div>
+  <button data-page="characters"><span class="navicon">✣</span>My Characters</button>
 
-<div class="panel">
+  <button data-page="prompts"><span class="navicon">✎</span>Prompt Studio</button>
 
-<h3>🎬 AI Video Generator</h3>
+  <button data-page="history"><span class="navicon">◷</span>History</button>
 
-<p class="note">Bring your stories and characters to life.</p>
+  <button data-page="credits"><span class="navicon">▤</span>Credits</button>
 
-<button class="action" onclick="show('videos',document.querySelectorAll('nav button')[2])">Create a Video</button>
+  <button data-page="settings"><span class="navicon">⚙</span>Settings</button>
 
-</div>
+ </nav>
 
-<div class="panel">
+ <div class="sidebar-promo">
 
-<h3>👤 Character Studio</h3>
+  <div class="diamond">♢</div>
 
-<p class="note">Build and organise your recurring AI characters.</p>
+  <p>Your Creativity<br>Without Limits</p>
 
-<button class="action" onclick="show('characters',document.querySelectorAll('nav button')[3])">Create Character</button>
+  <button onclick="showPage('credits')">Upgrade Plan</button>
 
-</div>
+ </div>
 
-</section>
+</aside>
 
-<section id="images" class="section">
+<main class="main">
 
-<h2>🎨 Text to Image</h2>
+ <div class="topbar"><div class="bell">♧</div></div>
 
-<div class="panel">
+ <section class="page active" id="home">
 
-<label>Describe the image you want</label>
+  <div class="hero">
 
-<textarea id="imagePrompt" placeholder="Describe your character, location, clothing, lighting and style..."></textarea>
+   <div class="hero-logo">
 
-<label>Image size</label>
+    <svg viewBox="0 0 200 150">
 
-<select id="imageSize">
+     <defs><linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5c2ff"/><stop offset=".5" stop-color="#e72c91"/><stop offset="1" stop-color="#ffb5d0"/></linearGradient></defs>
 
-<option>720px</option>
+     <path d="M45 91 L72 26 Q79 9 96 22 L160 65 Q178 78 158 92 L78 133 Q52 145 37 125 Q27 108 45 91Z" fill="none" stroke="url(#heroGrad)" stroke-width="17" stroke-linecap="round"/>
 
-<option>1024px</option>
+     <path d="M64 94 L94 48 L139 78 L73 118" fill="none" stroke="url(#heroGrad)" stroke-width="12" stroke-linecap="round"/>
 
-</select>
+     <path d="M94 48 L94 106 L140 78Z" fill="#170711"/>
 
-<label>Style</label>
+     <path d="M174 18 L178 30 L190 34 L178 38 L174 50 L170 38 L158 34 L170 30Z" fill="#fff2fb"/>
 
-<select id="imageStyle">
+    </svg>
 
-<option>Realistic Cinematic</option>
+   </div>
 
-<option>3D Animation</option>
+   <div class="hero-copy">
 
-<option>Photorealistic</option>
+    <div class="welcome">Welcome to</div>
 
-<option>Fantasy</option>
+    <h2>Dora AI Studio</h2>
 
-</select>
+    <p>Create. Imagine. Inspire.</p>
 
-<button class="action" onclick="preview('imagePrompt','imageSize','imageStyle','Image')">Generate Image</button>
+    <button class="primary" onclick="showPage('video')">Start Creating&nbsp; ➜</button>
 
-<p class="note">Image-generation engine is not connected yet.</p>
+   </div>
 
-</div>
+  </div>
 
-</section>
+  <div class="create-grid">
 
-<section id="videos" class="section">
+   <div class="create-card" onclick="showPage('video')">
 
-<h2>🎬 AI Video Generator</h2>
+    <div class="create-icon">🎬</div>
 
-<div class="panel">
+    <div><h3>Create<br>Video</h3><p>Turn your ideas<br>into stunning videos</p></div>
 
-<label>Describe your video</label>
+    <div class="circle-arrow">›</div>
 
-<textarea id="videoPrompt" maxlength="10000" placeholder="Describe the scene, characters, actions, camera movement and atmosphere..."></textarea>
+   </div>
 
-<label>Video duration</label>
+   <div class="create-card" onclick="showPage('image')">
 
-<select id="duration">
+    <div class="create-icon">▧</div>
 
-<option value="3">3 seconds (test generation)</option>
+    <div><h3>Create<br>Image</h3><p>Generate beautiful<br>images with AI</p></div>
 
-</select>
+    <div class="circle-arrow">›</div>
 
-<label>Format</label>
+   </div>
 
-<select id="format">
+  </div>
 
-<option value="9:16">9:16 - YouTube Shorts</option>
+  <div class="model-panel">
 
-</select>
+   <div class="model-title"><span class="spark">✦</span><b>Select Model</b><small>VIDEO & IMAGE MODELS</small></div>
 
-<p class="note">
+   <button class="model-row selected" onclick="selectModel(this)">
 
-Engine: Magic Hour LTX 2.5<br>
+    <span class="model-logo">M</span>
 
-Resolution: 480p<br>
+    <span class="model-text"><b>Magic Hour</b><small>Ultra realistic video generation</small></span>
 
-Duration: 3 seconds<br>
+    <span class="radio"></span>
 
-Audio: Off<br>
+   </button>
 
-Your actual credit charge will be displayed when the API responds.
+   <button class="model-row" disabled style="opacity:.65;cursor:not-allowed">
 
-</p>
+    <span class="model-logo">M</span>
 
-<button class="action" id="generateButton" onclick="generateVideo()">Create Video</button>
+    <span class="model-text"><b>Muse AI Image</b><small>Premium image generation · Coming soon</small></span>
 
-<div id="videoResult" class="note" aria-live="polite"></div>
+    <span class="radio"></span>
 
-</div>
+   </button>
 
-</section>
+   <button class="model-row" disabled style="opacity:.65;cursor:not-allowed">
 
-<section id="characters" class="section">
+    <span class="model-logo" style="color:white">◉</span>
 
-<h2>👤 Character Studio</h2>
+    <span class="model-text"><b>Grok Image</b><small>Advanced image generation · Coming soon</small></span>
 
-<div class="panel">
+    <span class="radio"></span>
 
-<label>Character name</label>
+   </button>
 
-<input id="characterName" placeholder="Enter character name">
+  </div>
 
-<label>Character description</label>
+  <div class="section-head"><h3>◷ &nbsp;Recent Creations</h3><a href="#" onclick="showPage('history');return false">View All →</a></div>
 
-<textarea id="characterDescription" placeholder="Describe appearance, hairstyle, clothing and personality..."></textarea>
+  <div class="recent-grid" id="recentGrid">
 
-<button class="action" onclick="saveCharacter()">Save Character</button>
+   <div class="empty">Your generated creations will appear here.</div>
 
-<div id="characterList"></div>
+  </div>
 
-</div>
+  <div class="credits">
 
-</section>
+   <div class="credits-left"><span class="diamond">♢</span><span>You have <b id="creditBalance">0</b> credits</span></div>
 
-<section id="prompts" class="section">
+   <button onclick="showPage('credits')">Get More &nbsp;➜</button>
 
-<h2>✍️ Prompt Studio</h2>
+  </div>
 
-<div class="panel">
+ </section>
 
-<label>Write your story or idea</label>
+ <section class="page" id="video">
 
-<textarea id="storyPrompt" placeholder="Enter your story idea..."></textarea>
+  <div class="studio">
 
-<button class="action" onclick="savePrompt()">Save Prompt</button>
+   <h2>Create Video</h2><p>Turn your ideas into cinematic AI videos.</p>
 
-<p class="note">Keep your creative ideas organised here.</p>
+   <div class="field"><label>Describe your video</label><textarea id="videoPrompt" placeholder="Describe the characters, scene, action, camera movement and atmosphere..."></textarea></div>
 
-<div id="promptList"></div>
+   <div class="field"><label>Duration</label><select id="duration"><option value="3">3 seconds</option></select></div>
 
-</div>
+   <div class="field"><label>Aspect ratio</label><select id="ratio"><option value="9:16">9:16 Vertical</option><option value="16:9">16:9 Landscape</option><option value="1:1">1:1 Square</option></select></div>
 
-</section>
+   <button class="generate" id="generateBtn" onclick="generateVideo()">Generate Video →</button>
 
-<div id="result"></div>
+   <div class="status" id="videoStatus">Connected provider: Magic Hour.</div>
+
+   <div class="result" id="videoResult"></div>
+
+  </div>
+
+ </section>
+
+ <section class="page" id="image">
+
+  <div class="studio"><h2>Create Image</h2><p>Prepare your image prompt.</p>
+
+   <div class="field"><label>Image description</label><textarea id="imagePrompt" placeholder="Describe the image you want to create..."></textarea></div>
+
+   <button class="generate" onclick="savePrompt('imagePrompt')">Save Prompt</button>
+
+   <div class="status">Image generation engines are not connected yet. They will become available when their APIs are connected.</div>
+
+  </div>
+
+ </section>
+
+ <section class="page" id="characters">
+
+  <div class="studio"><h2>My Characters</h2><p>Save your recurring AI characters.</p>
+
+   <div class="field"><label>Character name</label><input id="characterName" placeholder="Character name"></div>
+
+   <div class="field"><label>Description</label><textarea id="characterDescription" placeholder="Appearance, hairstyle, clothes, personality..."></textarea></div>
+
+   <button class="generate" onclick="saveCharacter()">Save Character</button>
+
+   <div id="characterList"></div>
+
+  </div>
+
+ </section>
+
+ <section class="page" id="prompts">
+
+  <div class="studio"><h2>Prompt Studio</h2><p>Keep your favourite prompts organised.</p>
+
+   <div class="field"><label>Prompt name</label><input id="promptName" placeholder="Name your prompt"></div>
+
+   <div class="field"><label>Prompt</label><textarea id="promptText" placeholder="Write your prompt..."></textarea></div>
+
+   <button class="generate" onclick="savePrompt('promptText')">Save Prompt</button>
+
+   <div id="promptList"></div>
+
+  </div>
+
+ </section>
+
+ <section class="page" id="history">
+
+  <div class="section-head"><h3>Creation History</h3><span>Saved creations</span></div>
+
+  <div id="historyList"></div>
+
+ </section>
+
+ <section class="page" id="credits">
+
+  <div class="studio"><h2>Your Credits</h2><p>Your Dora AI Studio credit balance.</p>
+
+   <div class="list-item">Available credits: <b id="creditsPageBalance">0</b></div>
+
+   <p>Provider credits are separate from Dora AI Studio credits. Your Magic Hour usage is billed by Magic Hour.</p>
+
+  </div>
+
+ </section>
+
+ <section class="page" id="settings">
+
+  <div class="studio"><h2>Settings</h2>
+
+   <div class="list-item"><b>Video provider</b><small>Magic Hour · connected through your Cloudflare Worker</small></div>
+
+   <div class="list-item"><b>Image providers</b><small>Not connected yet</small></div>
+
+   <div class="list-item"><b>History</b><small>Saved in this browser on this device.</small></div>
+
+  </div>
+
+ </section>
 
 </main>
 
-<footer>DORA AI STUDIO © 2026 · Created for creators</footer>
+</div>
 
 <script>
 
-const API_URL = "https://dora-ai-studio-api.jakpaeudora37.workers.dev";
+const API_URL="https://dora-ai-studio-api.jakpaeudora37.workers.dev";
 
-function show(id,button){
+const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return []}};
 
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 
-document.getElementById(id).classList.add('active');
+function showPage(id){
 
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 
-if(button)button.classList.add('active');
+ document.getElementById(id)?.classList.add("active");
 
-document.getElementById('result').innerHTML='';
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
 
-}
+ if(id==="history")renderHistory();
 
-function escapeHTML(value){
+ if(id==="characters")renderCharacters();
 
-return String(value).replace(/[&<>"']/g,c=>({
+ if(id==="prompts")renderPrompts();
 
-'&':'&amp;',
-
-'<':'&lt;',
-
-'>':'&gt;',
-
-'"':'&quot;',
-
-"'":'&#39;'
-
-}[c]));
+ window.scrollTo(0,0);
 
 }
 
-function preview(promptId,sizeId,styleId,type){
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-const prompt=document.getElementById(promptId).value.trim();
+function selectModel(button){
 
-if(!prompt){
+ document.querySelectorAll(".model-row").forEach(b=>b.classList.remove("selected"));
 
-alert('Please enter a prompt first.');
-
-return;
+ button.classList.add("selected");
 
 }
 
-const size=document.getElementById(sizeId).value;
+function esc(s){
 
-const style=document.getElementById(styleId).value;
+ return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-document.getElementById('result').innerHTML=
+}
 
-'<strong>'+type+' request prepared!</strong><br><br>'+
+function validUrl(s){
 
-'Prompt: '+escapeHTML(prompt)+'<br>'+
+ try{let u=new URL(s);return u.protocol==="https:"?u.href:"#"}catch(e){return "#"}
 
-'Size: '+escapeHTML(size)+'<br>'+
+}
 
-'Style: '+escapeHTML(style)+'<br><br>'+
+function addHistory(item){
 
-'The AI generation engine is not connected yet.';
+ const a=read("doraHistory");
+
+ a.unshift({...item,date:new Date().toLocaleDateString()});
+
+ write("doraHistory",a.slice(0,100));
+
+ renderRecent();
+
+}
+
+function renderRecent(){
+
+ const a=read("doraHistory").slice(0,3),el=document.getElementById("recentGrid");
+
+ if(!a.length){el.innerHTML='<div class="empty">Your generated creations will appear here.</div>';return}
+
+ el.innerHTML=a.map(x=>`<div class="recent-card"><div class="thumb">${x.type==="Video"?"🎬":"▧"}${x.url?`<a href="${validUrl(x.url)}" target="_blank" rel="noopener">↓</a>`:""}<span class="kind">${esc(x.type)}</span></div><strong>${esc(x.name)}</strong><small>${esc(x.date)}</small></div>`).join("");
+
+}
+
+function renderHistory(){
+
+ const a=read("doraHistory"),el=document.getElementById("historyList");
+
+ el.innerHTML=a.length?a.map(x=>`<div class="list-item"><b>${esc(x.name)} · ${esc(x.type)}</b><small>${esc(x.date)}</small>${x.url?`<p><a href="${validUrl(x.url)}" target="_blank" rel="noopener">Open video →</a></p>`:""}</div>`).join(""):'<div class="empty">No creations yet. Your generated videos will appear here.</div>';
 
 }
 
 async function generateVideo(){
 
-const prompt=document.getElementById('videoPrompt').value.trim();
+ const prompt=document.getElementById("videoPrompt").value.trim();
 
-const button=document.getElementById('generateButton');
+ const status=document.getElementById("videoStatus"),btn=document.getElementById("generateBtn"),result=document.getElementById("videoResult");
 
-const output=document.getElementById('videoResult');
+ if(!prompt){status.textContent="Please enter a video prompt.";return}
 
-if(!prompt){
+ btn.disabled=true;btn.textContent="Generating...";
 
-alert('Please describe the video you want first.');
+ status.textContent="Sending your prompt to Magic Hour...";
 
-return;
+ try{
 
-}
+  const r=await fetch(API_URL+"/generate-video",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt})});
 
-button.disabled=true;
+  const data=await r.json();
 
-button.textContent='Submitting request...';
+  if(!r.ok)throw new Error(data.error||data.message||"Could not start generation.");
 
-output.textContent='Connecting to Dora AI Studio...';
+  const id=data.id||data.project_id||data.video_id;
 
-try{
+  if(!id)throw new Error("No video project ID was returned. Please check the API response.");
 
-const response=await fetch(API_URL+'/generate-video',{
+  status.textContent="Your video is being created...";
 
-method:'POST',
+  let done=false;
 
-headers:{
+  for(let i=0;i<60;i++){
 
-'Content-Type':'application/json'
+   await new Promise(resolve=>setTimeout(resolve,6000));
 
-},
+   const sr=await fetch(API_URL+"/video-status?id="+encodeURIComponent(id));
 
-body:JSON.stringify({
+   const info=await sr.json();
 
-prompt:prompt
+   const state=String(info.status||info.data?.status||"").toLowerCase();
 
-})
+   const url=info.downloads?.[0]?.url||info.data?.downloads?.[0]?.url||info.video_url||info.url||info.data?.video_url;
 
-});
+   if(["complete","completed","success","succeeded"].includes(state)||url){
 
-const data=await response.json();
+    if(!url)throw new Error("Video completed but no download link was returned. Check your Magic Hour library.");
 
-if(!response.ok){
+    addHistory({name:prompt.slice(0,45),type:"Video",url});
 
-throw new Error(data.error||data.message||'Video request failed.');
+    result.innerHTML=`<video controls playsinline src="${validUrl(url)}"></video><p><a href="${validUrl(url)}" target="_blank" rel="noopener">Open or download video →</a></p>`;
 
-}
+    status.textContent="Your video is ready.";
 
-if(!data.id){
+    done=true;break;
 
-throw new Error('No project ID was returned. Check the API response before trying again.');
+   }
 
-}
+   if(["failed","error","canceled","cancelled"].includes(state))throw new Error(info.error||info.message||"Video generation failed.");
 
-output.textContent=
+   status.textContent="Still creating your video. Please keep this page open...";
 
-'Your video request has been accepted! Project ID: '+data.id+
+  }
 
-'. Initial credits charged: '+(data.credits_charged??'Not supplied')+
+  if(!done)status.textContent="This is taking longer than expected. Check your Magic Hour library before generating again.";
 
-'. Waiting for your video...';
+ }catch(e){status.textContent="Error: "+e.message}
 
-button.textContent='Generating video...';
-
-await checkVideoStatus(data.id);
-
-}catch(error){
-
-output.textContent='Error: '+error.message+
-
-' Please check your Magic Hour account before submitting another request.';
-
-button.disabled=false;
-
-button.textContent='Create Video';
-
-}
-
-}
-
-async function checkVideoStatus(id){
-
-const output=document.getElementById('videoResult');
-
-const button=document.getElementById('generateButton');
-
-for(let attempt=0;attempt<60;attempt++){
-
-await new Promise(resolve=>setTimeout(resolve,6000));
-
-try{
-
-const response=await fetch(
-
-API_URL+'/video-status?id='+encodeURIComponent(id)
-
-);
-
-const data=await response.json();
-
-if(!response.ok){
-
-throw new Error(data.error||data.message||'Status check failed.');
-
-}
-
-if(data.status==='complete'){
-
-const download=data.downloads?.[0]?.url;
-
-output.textContent='Your video is ready!';
-
-if(download){
-
-const video=document.createElement('video');
-
-video.controls=true;
-
-video.playsInline=true;
-
-video.src=download;
-
-const link=document.createElement('a');
-
-link.href=download;
-
-link.target='_blank';
-
-link.rel='noopener';
-
-link.textContent='Open or save your video';
-
-link.style.color='#f3c1e4';
-
-const credits=document.createElement('p');
-
-credits.textContent='Final credits charged: '+(data.credits_charged??'Not supplied');
-
-output.appendChild(credits);
-
-output.appendChild(video);
-
-output.appendChild(link);
-
-}else{
-
-output.textContent='Video completed, but no download link was returned. Check your Magic Hour project.';
-
-}
-
-button.disabled=false;
-
-button.textContent='Create Video';
-
-return;
-
-}
-
-if(data.status==='error'||data.status==='canceled'){
-
-output.textContent='Video generation '+data.status+'. Please check the project in Magic Hour before trying again.';
-
-button.disabled=false;
-
-button.textContent='Create Video';
-
-return;
-
-}
-
-output.textContent='Video status: '+data.status+'. Please wait...';
-
-}catch(error){
-
-output.textContent='Could not check the video status: '+error.message+
-
-'. Your project ID is '+id+'. Check Magic Hour before generating again.';
-
-button.disabled=false;
-
-button.textContent='Create Video';
-
-return;
-
-}
-
-}
-
-output.textContent='Your video is taking longer than expected. Project ID: '+id+
-
-'. Check Magic Hour for the current status before submitting another request.';
-
-button.disabled=false;
-
-button.textContent='Create Video';
+ finally{btn.disabled=false;btn.textContent="Generate Video →"}
 
 }
 
 function saveCharacter(){
 
-const name=document.getElementById('characterName').value.trim();
+ const name=document.getElementById("characterName").value.trim(),description=document.getElementById("characterDescription").value.trim();
 
-const desc=document.getElementById('characterDescription').value.trim();
+ if(!name||!description){alert("Enter a name and description.");return}
 
-if(!name||!desc){
+ const a=read("doraCharacters");a.unshift({name,description});write("doraCharacters",a);
 
-alert('Enter a name and description.');
+ document.getElementById("characterName").value="";document.getElementById("characterDescription").value="";
 
-return;
-
-}
-
-const item=document.createElement('div');
-
-item.className='panel';
-
-item.textContent=name+': '+desc;
-
-document.getElementById('characterList').appendChild(item);
-
-document.getElementById('characterName').value='';
-
-document.getElementById('characterDescription').value='';
+ renderCharacters();
 
 }
 
-function savePrompt(){
+function renderCharacters(){
 
-const prompt=document.getElementById('storyPrompt').value.trim();
+ const a=read("doraCharacters");
 
-if(!prompt){
-
-alert('Enter a prompt first.');
-
-return;
+ document.getElementById("characterList").innerHTML=a.length?a.map(x=>`<div class="list-item"><b>${esc(x.name)}</b><small>${esc(x.description)}</small></div>`).join(""):'<div class="empty">Your saved characters will appear here.</div>';
 
 }
 
-const item=document.createElement('div');
+function savePrompt(id){
 
-item.className='panel';
+ const value=document.getElementById(id).value.trim();
 
-item.textContent=prompt;
+ if(!value){alert("Enter a prompt first.");return}
 
-document.getElementById('promptList').appendChild(item);
+ const name=document.getElementById("promptName")?.value.trim()||"Saved prompt";
 
-document.getElementById('storyPrompt').value='';
+ const a=read("doraPrompts");a.unshift({name,value});write("doraPrompts",a);
+
+ document.getElementById(id).value="";
+
+ if(document.getElementById("promptName"))document.getElementById("promptName").value="";
+
+ renderPrompts();alert("Prompt saved.");
 
 }
+
+function renderPrompts(){
+
+ const a=read("doraPrompts");
+
+ document.getElementById("promptList").innerHTML=a.length?a.map(x=>`<div class="list-item"><b>${esc(x.name)}</b><small>${esc(x.value)}</small></div>`).join(""):'<div class="empty">Your saved prompts will appear here.</div>';
+
+}
+
+function updateCredits(){
+
+ const n=localStorage.getItem("doraCredits")||"0";
+
+ document.getElementById("creditBalance").textContent=n;
+
+ document.getElementById("creditsPageBalance").textContent=n;
+
+}
+
+renderRecent();updateCredits();
 
 </script>
 
